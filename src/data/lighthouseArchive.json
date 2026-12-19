@@ -1,0 +1,114 @@
+[
+  {
+    "id": "lh-install-0",
+    "group": "checkpoint",
+    "briefBuilding": null,
+    "pilotMapLabel": "Gunner Nest",
+    "templateId": "5cdeb229d7f00c000e7ce174",
+    "position": {
+      "x": -7.489765,
+      "y": 8.242001,
+      "z": -449.60202
+    },
+    "sourceIndex": 0,
+    "kind": "NSV"
+  },
+  {
+    "id": "lh-install-1",
+    "group": "roofMid",
+    "briefBuilding": 2,
+    "pilotMapLabel": "Plant 2",
+    "templateId": "5cdeb229d7f00c000e7ce174",
+    "position": {
+      "x": -130.801361,
+      "y": 15.137,
+      "z": -729.788635
+    },
+    "sourceIndex": 1,
+    "kind": "NSV"
+  },
+  {
+    "id": "lh-install-2",
+    "group": "roofPos",
+    "briefBuilding": 3,
+    "pilotMapLabel": "Plant 1",
+    "templateId": "5cdeb229d7f00c000e7ce174",
+    "position": {
+      "x": 37.3415871,
+      "y": 15.137,
+      "z": -653.402649
+    },
+    "sourceIndex": 2,
+    "kind": "NSV"
+  },
+  {
+    "id": "lh-install-3",
+    "group": "roofPos",
+    "briefBuilding": 3,
+    "pilotMapLabel": "Plant 1",
+    "templateId": "5cdeb229d7f00c000e7ce174",
+    "position": {
+      "x": 28.7119942,
+      "y": 15.1500006,
+      "z": -590.729431
+    },
+    "sourceIndex": 3,
+    "kind": "NSV"
+  },
+  {
+    "id": "lh-install-4",
+    "group": "roofMid",
+    "briefBuilding": 2,
+    "pilotMapLabel": "Plant 2",
+    "templateId": "5cdeb229d7f00c000e7ce174",
+    "position": {
+      "x": -69.69181,
+      "y": 15.137,
+      "z": -754.634949
+    },
+    "sourceIndex": 4,
+    "kind": "NSV"
+  },
+  {
+    "id": "lh-install-5",
+    "group": "roofNeg",
+    "briefBuilding": 1,
+    "pilotMapLabel": "Plant 3",
+    "templateId": "5cdeb229d7f00c000e7ce174",
+    "position": {
+      "x": -188.292725,
+      "y": 15.1480007,
+      "z": -642.8455
+    },
+    "sourceIndex": 5,
+    "kind": "NSV"
+  },
+  {
+    "id": "lh-install-6",
+    "group": "checkpoint",
+    "briefBuilding": null,
+    "pilotMapLabel": "Gunner Nest",
+    "templateId": "5d52cc5ba4b9367408500062",
+    "position": {
+      "x": 43.8352966,
+      "y": 10.9290009,
+      "z": -447.7588
+    },
+    "sourceIndex": 6,
+    "kind": "AGS"
+  },
+  {
+    "id": "lh-install-7",
+    "group": "roofMid",
+    "briefBuilding": 2,
+    "pilotMapLabel": "Plant 2",
+    "templateId": "5d52cc5ba4b9367408500062",
+    "position": {
+      "x": -64.45131,
+      "y": 15.158,
+      "z": -728.8995
+    },
+    "sourceIndex": 7,
+    "kind": "AGS"
+  }
+]

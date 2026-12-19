@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "ocr-toast",
+  "description": "Subscribe to OCR notifications in the transient toast window",
+  "windows": ["ocr-toast"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
+}

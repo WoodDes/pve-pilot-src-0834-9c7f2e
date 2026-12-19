@@ -1,0 +1,21 @@
+// Dated disk-only fallback. No deserialized stash arrays at bootstrap.
+pub(super) fn seed(id:&str)->Option<&'static [u8]> { match id {
+"55f2d3fd4bdc2d5f408b4567" => Some(include_bytes!("../stash-seed/55f2d3fd4bdc2d5f408b4567.json")),
+"56f40101d2720b2a4d8b45d6" => Some(include_bytes!("../stash-seed/56f40101d2720b2a4d8b45d6.json")),
+"5704e3c2d2720bac5b8b4567" => Some(include_bytes!("../stash-seed/5704e3c2d2720bac5b8b4567.json")),
+"5704e4dad2720bb55b8b4567" => Some(include_bytes!("../stash-seed/5704e4dad2720bb55b8b4567.json")),
+"5704e554d2720bac5b8b456e" => Some(include_bytes!("../stash-seed/5704e554d2720bac5b8b456e.json")),
+"5704e5fad2720bc05b8b4567" => Some(include_bytes!("../stash-seed/5704e5fad2720bc05b8b4567.json")),
+"5714dbc024597771384a510d" => Some(include_bytes!("../stash-seed/5714dbc024597771384a510d.json")),
+"5714dc692459777137212e12" => Some(include_bytes!("../stash-seed/5714dc692459777137212e12.json")),
+"59fc81d786f774390775787e" => Some(include_bytes!("../stash-seed/59fc81d786f774390775787e.json")),
+"5b0fc42d86f7744a585f9105" => Some(include_bytes!("../stash-seed/5b0fc42d86f7744a585f9105.json")),
+"653e6760052c01c1c805532f" => Some(include_bytes!("../stash-seed/653e6760052c01c1c805532f.json")),
+"65b8d6f5cdde2479cb2a3125" => Some(include_bytes!("../stash-seed/65b8d6f5cdde2479cb2a3125.json")),
+"65cc8f81a9aac3e77d0cfd3e" => Some(include_bytes!("../stash-seed/65cc8f81a9aac3e77d0cfd3e.json")),
+"6733700029c367a3d40b02af" => Some(include_bytes!("../stash-seed/6733700029c367a3d40b02af.json")),
+"68236e8153654e8c1200798a" => Some(include_bytes!("../stash-seed/68236e8153654e8c1200798a.json")),
+"69af492a4819ea4ba10a69c5" => Some(include_bytes!("../stash-seed/69af492a4819ea4ba10a69c5.json")),
+"6a294a5b5eb5f9a1700417b7" => Some(include_bytes!("../stash-seed/6a294a5b5eb5f9a1700417b7.json")),
+_=>None,
+}}

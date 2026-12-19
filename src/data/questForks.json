@@ -1,0 +1,117 @@
+[
+  {
+    "id": "chemical4",
+    "title": "Реагент. Часть 4",
+    "branches": [
+      {
+        "key": "skier",
+        "ids": [
+          "597a0f5686f774273b74f676"
+        ],
+        "label": "Реагент. Часть 4"
+      },
+      {
+        "key": "therapist",
+        "ids": [
+          "597a160786f77477531d39d2"
+        ],
+        "label": "Простое любопытство"
+      },
+      {
+        "key": "prapor",
+        "ids": [
+          "597a171586f77405ba6887d3"
+        ],
+        "label": "Большой заказчик"
+      }
+    ]
+  },
+  {
+    "id": "supplyPlans",
+    "title": "Планы снабжения",
+    "branches": [
+      {
+        "key": "therapist",
+        "ids": [
+          "596a0e1686f7741ddf17dbee"
+        ],
+        "label": "Планы снабжения"
+      },
+      {
+        "key": "skier",
+        "ids": [
+          "596a101f86f7741ddb481582"
+        ],
+        "label": "Своего рода саботаж"
+      }
+    ]
+  },
+  {
+    "id": "healthyAlternative",
+    "title": "Здоровая альтернатива",
+    "branches": [
+      {
+        "key": "looseEnd",
+        "ids": [
+          "669fa38fad7f1eac2607ed46"
+        ],
+        "label": "Подчистить хвосты"
+      },
+      {
+        "key": "alternative",
+        "ids": [
+          "669fa3910c828825de06d69f"
+        ],
+        "label": "Здоровая альтернатива"
+      }
+    ]
+  },
+  {
+    "id": "btr",
+    "title": "Финал БТР",
+    "branches": [
+      {
+        "key": "independence",
+        "ids": [
+          "6744af0969a58fceba101fed",
+          "6745cbee909d2013670a4a55"
+        ],
+        "label": "Цена независимости"
+      },
+      {
+        "key": "friends",
+        "ids": [
+          "67460662d0fbbc74ca0f7229"
+        ],
+        "label": "Выбирай друзей с умом"
+      }
+    ]
+  },
+  {
+    "id": "keeper",
+    "title": "Смотритель",
+    "branches": [
+      {
+        "key": "decisions",
+        "ids": [
+          "6834254f2f0e2a7eb90b62ef"
+        ],
+        "label": "Решения"
+      },
+      {
+        "key": "fires",
+        "ids": [
+          "683425dd8f5b18d29a05d9d1"
+        ],
+        "label": "Между двух огней"
+      },
+      {
+        "key": "gift",
+        "ids": [
+          "683427418f5b18d29a05d9e3"
+        ],
+        "label": "Подарок-сюрприз"
+      }
+    ]
+  }
+]

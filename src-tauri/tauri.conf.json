@@ -1,0 +1,46 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Tarkov PvE Pilot",
+  "version": "0.8.3+4",
+  "identifier": "dev.tarkovpve.pilot",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Tarkov PvE Pilot — Тактическая карта и квесты",
+        "width": 1280,
+        "height": 840,
+        "minWidth": 280,
+        "minHeight": 220,
+        "resizable": true,
+        "decorations": false,
+        "transparent": true,
+        "shadow": false
+      }
+    ],
+    "security": {
+      "assetProtocol": {
+        "enable": true,
+        "scope": ["$APPDATA/map-images/*.png", "$APPDATA/map-images/*.jpg", "$APPDATA/map-images/*.webp"]
+      },
+      "csp": "default-src 'self' data: blob:; img-src 'self' data: blob: asset: http://asset.localhost https://asset.localhost https://assets.tarkov.dev https://raw.githubusercontent.com; connect-src 'self' https://json.tarkov.dev https://api.tarkov.dev https://assets.tarkov.dev https://raw.githubusercontent.com; style-src 'self' 'unsafe-inline'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "windows": { "wix": { "version": "0.8.304" } },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ]
+  }
+}

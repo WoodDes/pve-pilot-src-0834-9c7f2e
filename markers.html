@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Отладка значков карты</title>
+  <style>
+    body { color-scheme:dark; margin:16px; background:#111b1e; color:#edf4ef; font:14px/1.4 "Segoe UI",sans-serif }
+    p { margin:6px 0 12px; color:#bacbc8; font-size:13px }
+    fieldset { border:1px solid #405658; border-radius:8px; margin:10px 0; padding:6px 12px 10px; background:#19282c }
+    legend { color:#ffd076; font-weight:650; padding:0 5px }
+    label { display:grid; grid-template-columns:112px 1fr 44px; gap:6px; align-items:center; min-height:27px }
+    input { width:100%; margin:0; accent-color:#eeb55c }
+    output { text-align:right; font-variant-numeric:tabular-nums }
+    button { background:#283e41; color:inherit; border:1px solid #638083; border-radius:5px; padding:7px 12px; cursor:pointer }
+    button:hover { background:#375258 }
+    #status { color:#a4d9bc; margin-top:8px }
+    #status.error { color:#ff988b }
+  </style>
+</head>
+<body>
+  <strong>Размер и прозрачность</strong>
+  <p>Вернитесь на карту для предпросмотра. Размер плавно меняется между уровнями зума относительно «Вся карта».</p>
+  <main></main>
+  <button id="compact">Компактно</button>
+  <button id="reset">Сбросить</button>
+  <div id="status" role="status"></div>
+  <script type="module" src="/src/markers.ts"></script>
+</body>
+</html>

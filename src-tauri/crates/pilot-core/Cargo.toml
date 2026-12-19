@@ -1,0 +1,21 @@
+[package]
+name = "pilot-core"
+version = "0.8.3+4"
+edition = "2021"
+description = "Clean-room Rust core for Tarkov PvE Pilot: EFT log parsing, screenshot coordinate extraction, PvE quest history sync, coordinate projection, and tarkov.dev caching"
+
+[dependencies]
+tempfile = "3"
+chrono = { version = "0.4", features = ["serde"] }
+png = "0.18"
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "gzip"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = "0.11"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt", "sync"] }
+tracing = "0.1"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.55"

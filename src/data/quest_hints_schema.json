@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tarkovpvepilot.local/schemas/quest_hints_schema.json",
+  "title": "Tarkov PvE Pilot — Quest Hints Pack",
+  "description": "Декларативный пак тактических подсказок по квестам EFT (PvE, 1.0+). Один и тот же формат используется для сводного quest_hints_ru.json и для частичных паков в raw/*.json (патч-таблицы <= 1 МиБ, без исполняемого кода, ленивая загрузка по mapKey/taskId).",
+  "type": "object",
+  "required": [
+    "version",
+    "patch",
+    "byTaskId",
+    "byObjectiveId"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Версия формата пака (semver), не версия игры."
+    },
+    "patch": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 32,
+      "pattern": "^[0-9A-Za-z._-]+$",
+      "description": "Версия игры, для которой верифицированы подсказки, напр. 1.3.5.1.49322 или 1.3.5.1."
+    },
+    "generatedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Дата сборки пака (YYYY-MM-DD)."
+    },
+    "gameMode": {
+      "type": "string",
+      "enum": [
+        "pve",
+        "pvp",
+        "both"
+      ],
+      "default": "pve"
+    },
+    "layer": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "Слой пака: trader-слаг (prapor, therapist, ...) или map-слаг для map-слоя. Отсутствует у сводного файла."
+    },
+    "byTaskId": {
+      "type": "object",
+      "description": "Подсказки уровня квеста. Ключ — taskId из seed_catalog_ru.json.",
+      "propertyNames": {
+        "pattern": "^[0-9a-f]{24}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/hint"
+      }
+    },
+    "byObjectiveId": {
+      "type": "object",
+      "description": "Подсказки уровня подзадачи (когда хитрость относится только к одной цели). Ключ — objectiveId из seed_catalog_ru.json.",
+      "propertyNames": {
+        "pattern": "^[0-9a-f]{24}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/hint"
+      }
+    }
+  },
+  "$defs": {
+    "hint": {
+      "type": "object",
+      "required": [
+        "badge",
+        "bullets",
+        "tags",
+        "sourceUrls"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "badge": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 25,
+          "description": "Короткий тег для пина/строки списка (<= 25 символов). Без эмодзи и переносов."
+        },
+        "bullets": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "description": "1–3 короткие строки для popup на карте; каждая <= 120 символов. Только то, чего нет в базовом описании подзадачи/пина (не дублировать название, торговца, этаж, имя ключа, маркер-предмет и дистанцию).",
+          "items": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 120
+          }
+        },
+        "tags": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/tag"
+          }
+        },
+        "sourceUrls": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "description": "Проверенные URL-источники (wiki + минимум один второй источник для сложных/изменённых квестов).",
+          "items": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://",
+            "maxLength": 160
+          }
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium"
+          ],
+          "description": "high — подтверждено 2+ источниками или текущим патчем; medium — один источник/возможны изменения."
+        }
+      }
+    },
+    "tag": {
+      "type": "string",
+      "description": "Категориальный тег для фильтрации/бейджей. Словарь закрытый, расширяется только через version.",
+      "enum": [
+        "btr",
+        "transit",
+        "power",
+        "night",
+        "day",
+        "survive_same_raid",
+        "lost_on_death",
+        "multi_spawn",
+        "fork_warning",
+        "key_required",
+        "key_optional",
+        "special_item",
+        "marker",
+        "boss_danger",
+        "sniper_mines",
+        "scav_karma",
+        "fir_required",
+        "one_raid",
+        "map_unlock",
+        "pve_note",
+        "timer",
+        "hideout",
+        "trader_level",
+        "skill",
+        "arena",
+        "money",
+        "stash",
+        "collect",
+        "kill",
+        "talk",
+        "historical"
+      ]
+    }
+  }
+}

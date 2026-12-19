@@ -1,0 +1,6 @@
+import type {MapLayerVisibility} from "../types/models";
+export const glyphColor={player:"#F2F8F5",quest:"#FFC83D",exit:"#99E2BA",btr:"#86B8FF",boss:"#FF858C",cult:"#CEACFF",gun:"#F6B47F",sniper:"#64DFD2",stash:"#B9D891",key:"#D6C89E","spawn-pmc":"#8CD4A4","spawn-scav":"#9FB0BA"} as const;
+export type Glyph=keyof typeof glyphColor;
+const byLayer:Partial<Record<keyof MapLayerVisibility,Glyph>>={quests:"quest",extractsPmc:"exit",extractsScav:"exit",extractsShared:"exit",transits:"exit",btrStops:"btr",locks:"key",spawnsPmc:"spawn-pmc",spawnsScav:"spawn-scav",spawnsBossSniper:"boss",cultists:"cult",sniperPosts:"sniper",archivedGuns:"gun",stashes:"stash",playerTrail:"player"};
+export function layerGlyph(k:keyof MapLayerVisibility){return byLayer[k]}
+export function glyph(name:Glyph,badge="",secondary?:Glyph){return `<span class="pilot-shield" data-glyph="${name}" style="color:${glyphColor[name]}"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-${name}"/></svg>${badge?`<small class="glyph-badge">${badge}</small>`:""}${secondary?`<span class="glyph-secondary" style="color:${glyphColor[secondary]}"><svg viewBox="0 0 24 24"><use href="#icon-${secondary}"/></svg></span>`:""}</span>`;}

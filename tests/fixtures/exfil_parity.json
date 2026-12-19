@@ -1,0 +1,232 @@
+{
+  "map": {
+    "id": "customs",
+    "name": "Таможня",
+    "normalizedName": "customs",
+    "nameId": "bigmap",
+    "extracts": [
+      { "id": "ex_zb1011", "name": "ЗБ-1011", "nameEn": "ZB-1011", "faction": "pmc" },
+      { "id": "ex_ruaf", "name": "Блокпост ВС РФ", "nameEn": "RUAF Roadblock", "faction": "pmc" },
+      { "id": "ex_old_gas_scav", "name": "Старая заправка", "nameEn": "Old Gas Station", "faction": "scav" },
+      { "id": "ex_scav_cp", "name": "КПП Диких", "nameEn": "Scav Checkpoint", "faction": "scav" },
+      { "id": "ex_coop", "name": "ЖД пути (Сигнал)", "nameEn": "Railroad Passage", "faction": "shared" }
+    ],
+    "spawns": [],
+    "bosses": [],
+    "locks": [],
+    "transits": [
+      {
+        "id": "tr_factory",
+        "description": "Переход на Завод",
+        "descriptionEn": "Transit to Factory",
+        "toNameEn": "Factory",
+        "to": { "id": "factory", "name": "Завод", "normalizedName": "factory" }
+      },
+      {
+        "id": "tr_woods",
+        "description": "Переход на Лес",
+        "to": { "id": "woods", "name": "Лес", "normalizedName": "woods" }
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "separate_exit_countdown_is_not_raid_clock",
+      "lines": ["ВЫХОД01 ЗБ-1011", "00:15"],
+      "expected": {
+        "extractIds": ["ex_zb1011"],
+        "transitIds": [],
+        "inferredSide": "pmc",
+        "confidence": { "level": "high", "score": 1.0 }
+      }
+    },
+    {
+      "name": "timer_above_exit_wins_over_separate_countdown",
+      "lines": ["05:00", "ВЫХОД01 ЗБ-1011", "00:15"],
+      "expected": {
+        "raidSecondsLeft": 300,
+        "extractIds": ["ex_zb1011"],
+        "transitIds": [],
+        "inferredSide": "pmc",
+        "confidence": { "level": "high", "score": 1.0 }
+      }
+    },
+    {
+      "name": "old_gas_alone_is_ambiguous",
+      "duplicateGas": true,
+      "lines": ["Старая заправка"],
+      "expected": { "extractIds": [], "transitIds": [], "inferredSide": null, "confidence": null }
+    },
+    {
+      "name": "old_gas_scav_disambiguated_by_other_exit",
+      "duplicateGas": true,
+      "lines": ["ВЫХОД01 Старая заправка", "КПП Диких"],
+      "expected": {
+        "extractIds": ["ex_old_gas_scav", "ex_scav_cp"],
+        "transitIds": [],
+        "inferredSide": "scav",
+        "confidence": { "level": "high", "score": 1.0 }
+      }
+    },
+    {
+      "name": "old_gas_pmc_disambiguated_by_other_exit",
+      "duplicateGas": true,
+      "lines": ["ВЫХОД01 ЗБ-1011", "Старая заправка"],
+      "expected": {
+        "extractIds": ["ex_zb1011", "ex_old_gas_pmc"],
+        "transitIds": [],
+        "inferredSide": "pmc",
+        "confidence": { "level": "high", "score": 1.0 }
+      }
+    },
+    {
+      "name": "russian_panel_with_hud_noise",
+      "lines": ["ВЫХОД01 ЗБ-1011", "ВЫХОД02 Блокпост ВС РФ ???", "ПЕРЕХОД Завод", "34:18", "FPS 92", "1.3.5.1.48982"],
+      "expected": {
+        "raidSecondsLeft": 2058,
+        "extractIds": ["ex_zb1011", "ex_ruaf"],
+        "transitIds": ["tr_factory"],
+        "inferredSide": "pmc",
+        "confidence": { "level": "high", "score": 1.0 }
+      }
+    },
+    {
+      "name": "raid_timer_ignores_exit_countdown_and_handles_ocr_spaces",
+      "lines": [" 04 : 59 ", "ВЫХОД01 ЗБ-1011 00:15"],
+      "expected": {
+        "raidSecondsLeft": 299,
+        "extractIds": ["ex_zb1011"],
+        "transitIds": [],
+        "inferredSide": "pmc",
+        "confidence": { "level": "high", "score": 1.0 }
+      }
+    },
+    {
+      "name": "raid_timer_rejects_invalid_or_embedded_values",
+      "lines": ["04:60", "101:02", "1:23", "12:03:45", "ЗБ-1011 01:30", "FPS 02:38"],
+      "expected": {
+        "extractIds": ["ex_zb1011"],
+        "transitIds": [],
+        "inferredSide": "pmc",
+        "confidence": { "level": "high", "score": 1.0 }
+      }
+    },
+    {
+      "name": "raid_timer_rejects_conflicting_counters",
+      "lines": ["34:18", "01:12", "КПП Диких"],
+      "expected": {
+        "extractIds": ["ex_scav_cp"],
+        "transitIds": [],
+        "inferredSide": "scav",
+        "confidence": { "level": "high", "score": 1.0 }
+      }
+    },
+    {
+      "name": "ocr_typos_and_latin_lookalikes",
+      "lines": ["3Б-1011", "Блокпocт BC РФ"],
+      "expected": {
+        "extractIds": ["ex_zb1011", "ex_ruaf"],
+        "transitIds": [],
+        "inferredSide": "pmc",
+        "confidence": { "level": "high", "score": 1.0 }
+      }
+    },
+    {
+      "name": "scav_panel_infers_scav_side",
+      "lines": ["EXIT01 Старая заправка", "КПП Диких 12:04"],
+      "expected": {
+        "extractIds": ["ex_old_gas_scav", "ex_scav_cp"],
+        "transitIds": [],
+        "inferredSide": "scav",
+        "confidence": { "level": "high", "score": 1.0 }
+      }
+    },
+    {
+      "name": "english_names_keep_pmc_side_and_shared_extract_is_neutral",
+      "lines": ["EXFIL01 ZB-1011", "RUAF Roadblock", "Railroad Passage"],
+      "expected": {
+        "extractIds": ["ex_zb1011", "ex_ruaf", "ex_coop"],
+        "transitIds": [],
+        "inferredSide": "pmc",
+        "confidence": { "level": "high", "score": 1.0 }
+      }
+    },
+    {
+      "name": "mixed_pmc_and_scav_extracts_leave_side_null",
+      "lines": ["ВЫХОД01 ЗБ-1011", "КПП Диких"],
+      "expected": {
+        "extractIds": ["ex_zb1011", "ex_scav_cp"],
+        "transitIds": [],
+        "inferredSide": null,
+        "confidence": { "level": "high", "score": 1.0 }
+      }
+    },
+    {
+      "name": "numbered_transit_slots",
+      "lines": ["ПЕРЕХОД 01: Завод", "ПЕРЕХОД НА 01: Лес", "TRANSIT TO 02 Завод"],
+      "expected": {
+        "extractIds": [],
+        "transitIds": ["tr_factory", "tr_woods"],
+        "inferredSide": null,
+        "confidence": { "level": "high", "score": 1.0 }
+      }
+    },
+    {
+      "name": "shared_extract_only_keeps_side_unknown",
+      "lines": ["ЖД пути (Сигнал)"],
+      "expected": {
+        "extractIds": ["ex_coop"],
+        "transitIds": [],
+        "inferredSide": null,
+        "confidence": { "level": "high", "score": 1.0 }
+      }
+    },
+    {
+      "name": "weak_typo_lowers_confidence",
+      "lines": ["КПП Духих", "Завод"],
+      "expected": {
+        "extractIds": ["ex_scav_cp"],
+        "transitIds": ["tr_factory"],
+        "inferredSide": "scav",
+        "confidence": { "level": "low", "score": 0.75 }
+      }
+    },
+    {
+      "name": "medium_confidence_typo",
+      "lines": ["КПП Дуких"],
+      "expected": {
+        "extractIds": ["ex_scav_cp"],
+        "transitIds": [],
+        "inferredSide": "scav",
+        "confidence": { "level": "medium", "score": 0.875 }
+      }
+    },
+    {
+      "name": "overrides_precede_catalog_and_ignore_stale_or_foreign_rules",
+      "lines": ["ВЫХОД01: 3Б-1011 10:12", "Переход на Зaв0дик ???", "EXIT01 Старая заправка", "Блокпост ВС РФ"],
+      "overrides": [
+        { "kind": "extract", "mapKey": "customs", "alias": "ЗБ-1011", "targetId": "ex_scav_cp" },
+        { "kind": "transit", "mapKey": "customs", "alias": "Зав0дик", "targetId": "tr_factory" },
+        { "kind": "extract", "mapKey": "customs", "alias": "Старая заправка", "targetId": "gone" },
+        { "kind": "item", "alias": "Зав0дик", "targetId": "tr_factory" },
+        { "kind": "extract", "mapKey": "woods", "alias": "Блокпост ВС РФ", "targetId": "ex_scav_cp" }
+      ],
+      "expected": {
+        "extractIds": ["ex_scav_cp", "ex_old_gas_scav", "ex_ruaf"],
+        "transitIds": ["tr_factory"],
+        "inferredSide": null,
+        "confidence": { "level": "high", "score": 1.0 }
+      }
+    },
+    {
+      "name": "noise_only_lines_produce_no_match",
+      "lines": ["Tarkov PvE", "1280x840", "Голова, глаза", "00:12", "FPS 92", "EscapeFromTarkov"],
+      "expected": {
+        "extractIds": [],
+        "transitIds": [],
+        "inferredSide": null,
+        "confidence": null
+      }
+    }
+  ]
+}
